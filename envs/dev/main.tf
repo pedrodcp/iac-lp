@@ -21,7 +21,7 @@ module "network" {
   }
 }
 
-module "compute" {
+module "app" {
   source = "../../modules/compute"
 
   name           = "iac-lp-dev"
@@ -30,7 +30,7 @@ module "compute" {
   instance_count = 1
 }
 
-resource "aws_security_group" "manual" {
+resource "aws_security_group" "extra" {
   description = "Manual creation test"
   egress = [{
     cidr_blocks      = ["0.0.0.0/0"]
@@ -45,4 +45,9 @@ resource "aws_security_group" "manual" {
   }]
   name                   = "manual-sg"
   vpc_id                 = module.network.vpc_id
+}
+
+moved {
+  from = module.compute
+  to = module.app
 }
