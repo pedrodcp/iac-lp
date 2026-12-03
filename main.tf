@@ -1,14 +1,3 @@
-terraform {
-  required_version = ">= 1.5"
-
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.0"
-    }
-  }
-}
-
 provider "aws" {
   region = var.region
 }
@@ -19,7 +8,6 @@ variable "region" {
   default     = "us-east-1"
 }
 
-# Latest Amazon Linux 2023 AMI (free tier eligible)
 data "aws_ami" "al2023" {
   most_recent = true
   owners      = ["amazon"]
@@ -39,19 +27,16 @@ resource "aws_instance" "free_tier" {
   ami           = data.aws_ami.al2023.id
   instance_type = "t3.micro"
 
-  # Standard credits avoid surprise charges from unlimited CPU bursting
   credit_specification {
     cpu_credits = "standard"
   }
 
-  # Free tier includes up to 30 GB of EBS gp2/gp3 storage
   root_block_device {
     volume_size = 8
     volume_type = "gp3"
     encrypted   = true
   }
 
-  # Enforce IMDSv2
   metadata_options {
     http_tokens = "required"
   }
