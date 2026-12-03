@@ -27,5 +27,5 @@ module "compute" {
   name           = "iac-lp-staging"
   vpc_id         = module.network.vpc_id
   subnet_ids     = module.network.public_subnet_ids
-  instance_count = 1
+  instance_count = 2
 }
