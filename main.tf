@@ -2,10 +2,18 @@ provider "aws" {
   region = var.region
 }
 
-variable "region" {
-  description = "AWS region to deploy into"
-  type        = string
-  default     = "us-east-1"
+module "vpc" {
+  source  = "terraform-aws-modules/vpc/aws"
+  version = "~> 5.0"
+
+  name = "iac-lp"
+  cidr = "10.0.0.0/16"
+
+  azs            = ["${var.region}a", "${var.region}b"]
+  public_subnets = ["10.0.1.0/24", "10.0.2.0/24"]
+
+  enable_nat_gateway      = false
+  map_public_ip_on_launch = true
 }
 
 data "aws_ami" "al2023" {
@@ -23,9 +31,25 @@ data "aws_ami" "al2023" {
   }
 }
 
+resource "aws_security_group" "instance" {
+  name   = "iac-lp-instance"
+  vpc_id = module.vpc.vpc_id
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+}
+
 resource "aws_instance" "free_tier" {
   ami           = data.aws_ami.al2023.id
-  instance_type = "t3.micro"
+  instance_type = var.instance_type
+
+  vpc_security_group_ids = [aws_security_group.instance.id]
+  subnet_id              = module.vpc.public_subnets[0]
 
   credit_specification {
     cpu_credits = "standard"
@@ -42,14 +66,6 @@ resource "aws_instance" "free_tier" {
   }
 
   tags = {
-    Name = "free-tier-t3-micro"
+    Name = var.instance_name
   }
-}
-
-output "instance_id" {
-  value = aws_instance.free_tier.id
-}
-
-output "public_ip" {
-  value = aws_instance.free_tier.public_ip
 }
