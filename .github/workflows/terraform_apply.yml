@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'envs/**'
+      - 'envs/dev/**'
+      - 'envs/staging/**'
       - 'modules/**'
 
 permissions:

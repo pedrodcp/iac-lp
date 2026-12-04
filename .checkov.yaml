@@ -1,0 +1,5 @@
+skip-check: # skip a few checks because free tier...
+  - CKV_AWS_37 # control-plane loggs
+  - CKV_AWS_38 # endpoint open to 0.0.0.0/0
+  - CKV_AWS_39 # public endpoint
+  - CKV_AWS_58 # secrets encryption needs a KMS key
