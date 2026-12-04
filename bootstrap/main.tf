@@ -61,7 +61,7 @@ data "aws_iam_policy_document" "plan_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:pull_request"]
+      values   = ["${local.github_sub}:pull_request"]
     }
   }
 }
@@ -111,8 +111,8 @@ data "aws_iam_policy_document" "apply_trust" {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:${var.github_repo}:environment:dev",
-        "repo:${var.github_repo}:environment:staging",
+        "${local.github_sub}:environment:dev",
+        "${local.github_sub}:environment:staging",
       ]
     }
   }
@@ -152,4 +152,8 @@ output "plan_role_arn" {
 
 output "apply_role_arn" {
   value = aws_iam_role.apply.arn
+}
+locals {
+  # Matches the repo's OIDC sub prefix (immutable subjects include owner and repo IDs)
+  github_sub = "repo:pedrodcp@11666987/iac-lp@1474335799"
 }
