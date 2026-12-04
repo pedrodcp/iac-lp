@@ -5,7 +5,7 @@ provider "aws" {
     tags = {
       Project     = "iac-lp"
       Environment = "dev"
-      ManagedBy   = "terraform"
+      ManagedBy   = "terraform-gh"
     }
   }
 }
