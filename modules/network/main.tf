@@ -1,7 +1,14 @@
 resource "aws_vpc" "this" {
+  #checkov:skip=CKV2_AWS_11:Flow logs cost money in a learning account
   cidr_block           = var.cidr
   enable_dns_hostnames = true
   tags                 = { Name = var.name }
+}
+
+# Take over the default security group and strip all its rules
+resource "aws_default_security_group" "this" {
+  vpc_id = aws_vpc.this.id
+  tags   = { Name = "${var.name}-default" }
 }
 
 resource "aws_internet_gateway" "this" {
@@ -10,6 +17,7 @@ resource "aws_internet_gateway" "this" {
 }
 
 resource "aws_subnet" "public" {
+  #checkov:skip=CKV_AWS_130:Public subnets by design; no NAT gateway to stay in free tier
   for_each = var.public_subnets
 
   vpc_id                  = aws_vpc.this.id

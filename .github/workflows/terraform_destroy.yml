@@ -6,7 +6,7 @@ on:
       environment:
         description: Environment to destroy
         type: choice
-        options: [dev, staging]
+        options: [dev, staging, k8s]
       confirm:
         description: Type the environment name again to confirm
         type: string

@@ -1,0 +1,19 @@
+name: Terraform k8s apply
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'envs/k8s/**'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  k8s:
+    uses: ./.github/workflows/_apply.yml
+    with:
+      environment: k8s
+      role-arn: ${{ vars.AWS_APPLY_ROLE_ARN }}

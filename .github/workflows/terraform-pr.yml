@@ -46,7 +46,8 @@ jobs:
           directory: .
           framework: terraform
           quiet: true
-          soft_fail: true # to be removed when all is ok to block PR
+          config_file: .checkov.yaml
+          soft_fail: false # to be removed when all is ok to block PR
           
   plan:
     needs: checks
@@ -58,7 +59,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        environment: [dev, staging]
+        environment: [dev, staging, k8s]
     steps:
       - uses: actions/checkout@v4
 

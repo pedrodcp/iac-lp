@@ -107,6 +107,8 @@ data "aws_iam_policy_document" "apply_trust" {
       values = [
         "${local.github_sub}:environment:dev",
         "${local.github_sub}:environment:staging",
+        "${local.github_sub}:environment:k8s",
+        "${local.github_sub}:environment:k8s-teardown",
       ]
     }
   }
@@ -150,4 +152,68 @@ output "apply_role_arn" {
 locals {
   # Matches the repo's OIDC sub prefix (immutable subjects include owner and repo IDs)
   github_sub = "repo:pedrodcp@11666987/iac-lp@1474335799"
+}
+
+data "aws_iam_policy_document" "apply_eks" {
+  #checkov:skip=CKV_AWS_111:eks:* and iam:CreateServiceLinkedRole need "*"; role names scoped below
+  #checkov:skip=CKV_AWS_356:EKS cluster ARNs are not known before creation
+  statement {
+    sid       = "Eks"
+    actions   = ["eks:*"]
+    resources = ["*"]
+  }
+
+  statement {
+    sid       = "IamRead"
+    actions   = ["iam:Get*", "iam:List*"]
+    resources = ["*"]
+  }
+
+  statement {
+    sid = "ClusterAndNodeRoles"
+    actions = [
+      "iam:CreateRole",
+      "iam:DeleteRole",
+      "iam:TagRole",
+      "iam:UntagRole",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:DeleteRolePolicy",
+      "iam:PassRole",
+    ]
+    resources = ["arn:aws:iam::*:role/iac-lp-k8s-*"]
+  }
+
+  statement {
+    sid       = "AttachOnlyEksPolicies"
+    actions   = ["iam:AttachRolePolicy", "iam:DetachRolePolicy"]
+    resources = ["arn:aws:iam::*:role/iac-lp-k8s-*"]
+
+    condition {
+      test     = "ArnLike"
+      variable = "iam:PolicyARN"
+      values = [
+        "arn:aws:iam::aws:policy/AmazonEKS*",
+        "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistry*",
+      ]
+    }
+  }
+
+  statement {
+    sid       = "ServiceLinkedRoles"
+    actions   = ["iam:CreateServiceLinkedRole"]
+    resources = ["*"]
+
+    condition {
+      test     = "StringLike"
+      variable = "iam:AWSServiceName"
+      values   = ["eks.amazonaws.com", "eks-nodegroup.amazonaws.com", "autoscaling.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role_policy" "apply_eks" {
+  name   = "eks"
+  role   = aws_iam_role.apply.id
+  policy = data.aws_iam_policy_document.apply_eks.json
 }
