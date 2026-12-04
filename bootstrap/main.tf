@@ -155,6 +155,8 @@ locals {
 }
 
 data "aws_iam_policy_document" "apply_eks" {
+  #checkov:skip=CKV_AWS_111:eks:* and iam:CreateServiceLinkedRole need "*"; role names scoped below
+  #checkov:skip=CKV_AWS_356:EKS cluster ARNs are not known before creation
   statement {
     sid       = "Eks"
     actions   = ["eks:*"]
