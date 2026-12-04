@@ -5,7 +5,7 @@ provider "aws" {
     tags = {
       Project     = "iac-lp"
       Environment = "dev"
-      ManagedBy   = "terraform"
+      ManagedBy   = "terraform-gh"
     }
   }
 }
@@ -32,7 +32,7 @@ module "app" {
 
 moved {
   from = module.compute
-  to = module.app
+  to   = module.app
 }
 
 removed {

@@ -1,0 +1,64 @@
+name: Terraform destroy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to destroy
+        type: choice
+        options: [dev, staging]
+      confirm:
+        description: Type the environment name again to confirm
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check inputs
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          case "$ENVIRONMENT" in
+            prod|production|prd)
+              echo "::error::Refusing to destroy '$ENVIRONMENT'"; exit 1 ;;
+          esac
+          if [ "$CONFIRM" != "$ENVIRONMENT" ]; then
+            echo "::error::Confirmation '$CONFIRM' does not match '$ENVIRONMENT'"; exit 1
+          fi
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Destroy only runs from main"; exit 1
+          fi
+          if [ ! -d "envs/$ENVIRONMENT" ]; then
+            echo "::error::envs/$ENVIRONMENT does not exist"; exit 1
+          fi
+
+  destroy:
+    needs: guard
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    concurrency:
+      group: terraform-${{ inputs.environment }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: eu-north-1
+
+      - run: terraform -chdir=envs/${{ inputs.environment }} init -input=false
+      - run: terraform -chdir=envs/${{ inputs.environment }} destroy -input=false -auto-approve

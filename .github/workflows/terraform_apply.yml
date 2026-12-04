@@ -1,0 +1,26 @@
+name: Terraform apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'envs/**'
+      - 'modules/**'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  dev:
+    uses: ./.github/workflows/_apply.yml
+    with:
+      environment: dev
+      role-arn: ${{ vars.AWS_APPLY_ROLE_ARN }}
+
+  staging:
+    needs: dev
+    uses: ./.github/workflows/_apply.yml
+    with:
+      environment: staging
+      role-arn: ${{ vars.AWS_APPLY_ROLE_ARN }}

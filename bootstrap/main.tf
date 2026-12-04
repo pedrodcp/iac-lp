@@ -1,0 +1,153 @@
+terraform {
+  backend "s3" {
+    bucket       = "iac-lp-tfstate-056164770059-eu-north-1-an"
+    key          = "bootstrap/terraform.tfstate"
+    region       = "eu-north-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+
+  required_version = ">= 1.10"
+}
+
+provider "aws" {
+  region = "eu-north-1"
+}
+
+variable "state_bucket" {
+  description = "Name of S3 bucket that stores the tfstate file"
+  type        = string
+}
+
+resource "aws_iam_openid_connect_provider" "github" {
+  url            = "https://token.actions.githubusercontent.com"
+  client_id_list = ["sts.amazonaws.com"]
+
+  thumbprint_list = [
+    "6938fd4d98bab03faadb97b34396831e3780aea1",
+    "1c58a3a8518e8759bf075b76b750d4f2df264fcd",
+  ]
+}
+
+# --- PLAN role: PRs only and read-only ---
+
+data "aws_iam_policy_document" "plan_trust" {
+  statement {
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github.arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["${local.github_sub}:pull_request"]
+    }
+  }
+}
+
+resource "aws_iam_role" "plan" {
+  name               = "iac-lp-gha-plan"
+  assume_role_policy = data.aws_iam_policy_document.plan_trust.json
+}
+
+resource "aws_iam_role_policy_attachment" "plan_readonly" {
+  role       = aws_iam_role.plan.name
+  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+}
+
+# permission to write and delete the lock file
+data "aws_iam_policy_document" "plan_lock" {
+  statement {
+    actions   = ["s3:PutObject", "s3:DeleteObject"]
+    resources = ["arn:aws:s3:::${var.state_bucket}/iac-lp/*/terraform.tfstate.tflock"]
+  }
+}
+
+resource "aws_iam_role_policy" "plan_lock" {
+  name   = "state-lock"
+  role   = aws_iam_role.plan.id
+  policy = data.aws_iam_policy_document.plan_lock.json
+}
+
+# --- APPLY role: only for dev or staging ---
+
+data "aws_iam_policy_document" "apply_trust" {
+  statement {
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github.arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+      values = [
+        "${local.github_sub}:environment:dev",
+        "${local.github_sub}:environment:staging",
+      ]
+    }
+  }
+}
+
+resource "aws_iam_role" "apply" {
+  name               = "iac-lp-gha-apply"
+  assume_role_policy = data.aws_iam_policy_document.apply_trust.json
+}
+
+resource "aws_iam_role_policy_attachment" "apply_ec2" {
+  role       = aws_iam_role.apply.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2FullAccess"
+}
+
+data "aws_iam_policy_document" "apply_state" {
+  statement {
+    actions   = ["s3:ListBucket"]
+    resources = ["arn:aws:s3:::${var.state_bucket}"]
+  }
+
+  statement {
+    actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
+    resources = ["arn:aws:s3:::${var.state_bucket}/iac-lp/*"]
+  }
+}
+
+resource "aws_iam_role_policy" "apply_state" {
+  name   = "state"
+  role   = aws_iam_role.apply.id
+  policy = data.aws_iam_policy_document.apply_state.json
+}
+
+output "plan_role_arn" {
+  value = aws_iam_role.plan.arn
+}
+
+output "apply_role_arn" {
+  value = aws_iam_role.apply.arn
+}
+locals {
+  # Matches the repo's OIDC sub prefix (immutable subjects include owner and repo IDs)
+  github_sub = "repo:pedrodcp@11666987/iac-lp@1474335799"
+}
