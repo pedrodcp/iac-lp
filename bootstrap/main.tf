@@ -74,7 +74,7 @@ resource "aws_iam_role_policy_attachment" "plan_readonly" {
 data "aws_iam_policy_document" "plan_lock" {
   statement {
     actions   = ["s3:PutObject", "s3:DeleteObject"]
-    resources = ["arn:aws:s3:::${var.state_bucket}/envs/*/terraform.tfstate.tflock"]
+    resources = ["arn:aws:s3:::${var.state_bucket}/iac-lp/*/terraform.tfstate.tflock"]
   }
 }
 
@@ -130,7 +130,7 @@ data "aws_iam_policy_document" "apply_state" {
 
   statement {
     actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
-    resources = ["arn:aws:s3:::${var.state_bucket}/envs/*"]
+    resources = ["arn:aws:s3:::${var.state_bucket}/iac-lp/*"]
   }
 }
 
