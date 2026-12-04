@@ -25,6 +25,7 @@ resource "aws_vpc_security_group_egress_rule" "all" {
 }
 
 resource "aws_instance" "this" {
+  #checkov:skip=CKV_AWS_126:save some money
   count = var.instance_count
 
   ami                    = data.aws_ami.al2023.id
