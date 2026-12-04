@@ -20,12 +20,6 @@ provider "aws" {
   region = "eu-north-1"
 }
 
-variable "github_repo" {
-  description = "owner/name of the repo"
-  type        = string
-  default     = "pedrodcp/iac-lp"
-}
-
 variable "state_bucket" {
   description = "Name of S3 bucket that stores the tfstate file"
   type        = string
