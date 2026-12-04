@@ -32,7 +32,7 @@ module "app" {
 
 moved {
   from = module.compute
-  to = module.app
+  to   = module.app
 }
 
 removed {
