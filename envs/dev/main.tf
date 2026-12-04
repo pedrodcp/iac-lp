@@ -21,7 +21,7 @@ module "network" {
   }
 }
 
-module "compute" {
+module "app" {
   source = "../../modules/compute"
 
   name           = "iac-lp-dev"
@@ -30,19 +30,15 @@ module "compute" {
   instance_count = 1
 }
 
-resource "aws_security_group" "manual" {
-  description = "Manual creation test"
-  egress = [{
-    cidr_blocks      = ["0.0.0.0/0"]
-    description      = ""
-    from_port        = 0
-    ipv6_cidr_blocks = []
-    prefix_list_ids  = []
-    protocol         = "-1"
-    security_groups  = []
-    self             = false
-    to_port          = 0
-  }]
-  name                   = "manual-sg"
-  vpc_id                 = module.network.vpc_id
+moved {
+  from = module.compute
+  to = module.app
+}
+
+removed {
+  from = aws_security_group.extra
+
+  lifecycle {
+    destroy = false
+  }
 }
