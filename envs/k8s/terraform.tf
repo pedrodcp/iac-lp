@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
     bucket       = "iac-lp-tfstate-056164770059-eu-north-1-an"
-    key          = "envs/k8s/terraform.tfstate"
+    key          = "iac-lp/k8s/terraform.tfstate"
     region       = "eu-north-1"
     encrypt      = true
     use_lockfile = true
