@@ -52,11 +52,12 @@ module "eks" {
   # public because gh runners have changing ips
   cluster_endpoint_public_access = true
 
-  enable_irsa                 = false
-  create_kms_key              = false
-  cluster_encryption_config   = {}
-  cluster_enabled_log_types   = []
-  create_cloudwatch_log_group = false
+  enable_irsa                  = false
+  create_kms_key               = false
+  enable_auto_mode_custom_tags = false
+  cluster_encryption_config    = {}
+  cluster_enabled_log_types    = []
+  create_cloudwatch_log_group  = false
 
   # to match IAM permissions (iac-lp-k8s-*) match
   iam_role_name            = "${local.name}-cluster"
