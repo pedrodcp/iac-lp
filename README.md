@@ -2,7 +2,7 @@
 
 AWS infrastructure in Terraform, delivered by GitHub Actions the way I'd want it at work: every change goes through a pull request, CI posts the plan, and nothing touches AWS without a short-lived OIDC role.
 
-It's a test/learning project to refresh terraform and cloud concepts, so it runs on a personal account (free tier). But the pipeline is the real thing.
+It's a test/learning project to refresh terraform and cloud concepts, so it runs on a personal account (free tier with some credits). But the pipeline is the real thing.
 
 ## What's in it
 
@@ -10,8 +10,8 @@ It's a test/learning project to refresh terraform and cloud concepts, so it runs
 - **2 reusable modules:** `network` and `compute`.
 - **A PR pipeline** that runs `fmt`, `validate`, tflint and Checkov, then posts a plan for every environment as a PR comment.
 - **Apply on merge**, promoting `dev` to `staging` in order.
-- **A guarded destroy workflow** I trigger it by hand
-- **Security** CI assumes IAM roles through GitHub's OIDC provider, with a read-only role for plans and a separate role for applies.
+- **A guarded destroy workflow** I trigger it by hand.
+- **No AWS keys in GitHub** CI assumes IAM roles through GitHub's OIDC provider, with a read-only role for plans and a separate role for applies.
 
 ## How a change flows
 
@@ -30,7 +30,7 @@ flowchart LR
 
 1. `terraform fmt -check`, then `terraform validate` in every `envs/*` folder.
 2. tflint with the recommended Terraform preset and the AWS ruleset.
-3. Checkov as a hard gate. Every skipped check is listed with a reason in `.checkov.yaml` or inline because of free tier limitations
+3. Checkov as a hard gate. Every skipped check is listed with a reason in `.checkov.yaml` or inline.
 4. A plan for `dev`, `staging` and `k8s` in parallel, using the **plan role**. Each environment gets one PR comment with the summary line and the full plan folded inside. The comment is updated on each push, so the PR doesn't fill up with old plans.
 
 **On merge to `main`:**
@@ -81,10 +81,10 @@ This runs on my own money (free tier credits), so some production defaults are o
 
 ## To run it
 
-Setup my AWS account, Terraform 1.10 or later (CI uses 1.17.3) and admin credentials on my machine for the first step.
+What I set up first: an AWS account, Terraform 1.10 or later (CI uses 1.17.3) and admin credentials on my machine for the first step.
 
 1. Create an S3 bucket for state and put its name in each `terraform.tf` backend block.
-2. Set `local.github_sub` in `bootstrap/main.tf` to your repo's OIDC subject prefix, then apply it locally:
+2. Set `local.github_sub` in `bootstrap/main.tf` to the repo's OIDC subject prefix, then apply it locally:
    ```bash
    cd bootstrap
    terraform init
