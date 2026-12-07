@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Keep the SHA-pinned actions current. Dependabot updates the SHA and the
+  # version comment together, so each bump arrives as its own PR with a plan.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week before proposing a new release, so a hijacked release
+    # has time to be caught before it reaches this repo.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
