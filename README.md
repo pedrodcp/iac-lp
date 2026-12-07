@@ -2,7 +2,7 @@
 
 AWS infrastructure in Terraform, delivered by GitHub Actions the way I'd want it at work: every change goes through a pull request, CI posts the plan, and nothing touches AWS without a short-lived OIDC role.
 
-It's a learning project, so it runs on a personal account (free tier). But the pipeline is the real thing.
+It's a test/learning project to refresh terraform and cloud concepts, so it runs on a personal account (free tier). But the pipeline is the real thing.
 
 ## What's in it
 
@@ -10,7 +10,7 @@ It's a learning project, so it runs on a personal account (free tier). But the p
 - **2 reusable modules:** `network` and `compute`.
 - **A PR pipeline** that runs `fmt`, `validate`, tflint and Checkov, then posts a plan for every environment as a PR comment.
 - **Apply on merge**, promoting `dev` to `staging` in order.
-- **A guarded destroy workflow** I trigger by hand.
+- **A guarded destroy workflow** I trigger it by hand
 - **Security** CI assumes IAM roles through GitHub's OIDC provider, with a read-only role for plans and a separate role for applies.
 
 ## How a change flows
@@ -30,7 +30,7 @@ flowchart LR
 
 1. `terraform fmt -check`, then `terraform validate` in every `envs/*` folder.
 2. tflint with the recommended Terraform preset and the AWS ruleset.
-3. Checkov as a hard gate. Every skipped check is listed with a reason in `.checkov.yaml` or inline because of free tier limitations.
+3. Checkov as a hard gate. Every skipped check is listed with a reason in `.checkov.yaml` or inline because of free tier limitations
 4. A plan for `dev`, `staging` and `k8s` in parallel, using the **plan role**. Each environment gets one PR comment with the summary line and the full plan folded inside. The comment is updated on each push, so the PR doesn't fill up with old plans.
 
 **On merge to `main`:**
@@ -52,7 +52,7 @@ flowchart LR
 
 The trust policies match the OIDC `sub` claim on the repo's immutable owner and repo IDs, so a renamed or recreated repo with the same name can't assume them.
 
-On the EKS side, access entries (not the old `aws-auth` ConfigMap) give the apply role cluster admin and the plan role read-only. So a PR plan can read the cluster, Helm release included, without being able to change anything.
+On the EKS side, access entries give the apply role cluster admin and the plan role read-only. So a PR plan can read the cluster, Helm release included, without being able to change anything.
 
 State lives in an encrypted S3 bucket with S3-native locking (`use_lockfile`, no DynamoDB table), one key per environment under `iac-lp/<env>/`.
 
@@ -72,11 +72,11 @@ envs/
 
 ## Trade-offs I made on purpose
 
-This runs on my own money, so some production defaults are off. Each one is a skipped Checkov check with a reason, not something I missed.
+This runs on my own money (free tier credits), so some production defaults are off. Each one is a skipped Checkov check with a reason, not something I missed.
 
-- **Public subnets, no NAT gateway.** Because a NAT gateway bills by the hour even when it's not in use.
-- **Public EKS endpoint.** GitHub-hosted runners don't have fixed IPs. In a real setup I'd use self-hosted runners inside the VPC and a private endpoint.
-- **No control-plane logs, no KMS secrets encryption, no VPC flow logs, no detailed monitoring.** They all cost money and add nothing to a cluster that runs podinfo.
+- **Public subnets, no NAT gateway** Because a NAT gateway bills by the hour even when it's not in use.
+- **Public EKS endpoint** GitHub-hosted runners don't have fixed IPs. In a real setup I'd use self-hosted runners inside the VPC and a private endpoint.
+- **No control-plane logs, no KMS secrets encryption, no VPC flow logs, no detailed monitoring** They all cost money and add nothing to a cluster that runs podinfo.
 - **`instance_count` is capped at 2** by a variable validation, so a typo can't spin up 20 instances, because...money.
 
 ## To run it
