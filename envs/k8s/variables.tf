@@ -19,13 +19,13 @@ variable "console_principal_arn" {
 variable "gpu_instance_types" {
   description = "Spot instance types for the GPU node group."
   type        = list(string)
-  default     = ["g4dn.xlarge", "g4dn.2xlarge"]
+  default     = ["g4dn.xlarge"]
 }
 
 variable "gpu_capacity_type" {
   description = "SPOT for demos. Switch to ON_DEMAND if spot capacity is not available. (this switch changes the node groups)"
   type        = string
-  default     = "SPOT"
+  default     = "ON_DEMAND"
 
   validation {
     condition     = contains(["SPOT", "ON_DEMAND"], var.gpu_capacity_type)
