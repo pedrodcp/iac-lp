@@ -47,7 +47,7 @@ flowchart LR
 
 | Role | Who can assume it | What it can do |
 |------|-------------------|----------------|
-| `iac-lp-gha-plan` | Pull request jobs from this repo only | `ReadOnlyAccess`, plus write and delete on the state lock files |
+| `iac-lp-gha-plan` | Pull request jobs from this repo only | Describe, List and Get on EC2, EKS and IAM, read on the state files, and write and delete on the state lock files |
 | `iac-lp-gha-apply` | Jobs running in the `dev`, `staging` or `k8s` GitHub environments | EC2, state read and write, EKS, and IAM writes limited to roles named `iac-lp-k8s-*`, which can only get `AmazonEKS*` and `AmazonEC2ContainerRegistry*` policies attached |
 
 The trust policies match the OIDC `sub` claim on the repo's immutable owner and repo IDs, so a renamed or recreated repo with the same name can't assume them.
@@ -93,7 +93,7 @@ What I set up first: an AWS account, Terraform 1.10 or later (CI uses 1.17.3) an
 3. In the GitHub repo, add the role ARNs from the outputs as repository variables `AWS_PLAN_ROLE_ARN` and `AWS_APPLY_ROLE_ARN`, and create the environments `dev`, `staging` and `k8s`.
 4. Open a pull request. The plans show up as comments.
 
-To use `kubectl` after `k8s` is applied, set `admin_principal_arn` in `envs/k8s/variables.tf` to your own IAM user or role, then run the command from the `configure_kubectl` output:
+To use `kubectl` after `k8s` is applied, set `admin_principal_arn` in `envs/k8s/variables.tf` to the role you sign in with, then run the command from the `configure_kubectl` output. I sign in with `aws login` instead of keeping long-lived access keys on my laptop:
 
 ```bash
 aws eks update-kubeconfig --name iac-lp-k8s --region eu-north-1

@@ -86,21 +86,12 @@ module "eks" {
       }
     }
 
+    # one entry per principal: this role is used both for kubectl and in the console
     me = {
       principal_arn = var.admin_principal_arn
       policy_associations = {
         admin = {
           policy_arn   = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
-          access_scope = { type = "cluster" }
-        }
-      }
-    }
-
-    console = {
-      principal_arn = var.console_principal_arn
-      policy_associations = {
-        view = {
-          policy_arn   = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSAdminViewPolicy"
           access_scope = { type = "cluster" }
         }
       }
