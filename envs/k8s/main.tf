@@ -95,6 +95,16 @@ module "eks" {
         }
       }
     }
+
+    console = {
+      principal_arn = var.console_principal_arn
+      policy_associations = {
+        view = {
+          policy_arn   = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSAdminViewPolicy"
+          access_scope = { type = "cluster" }
+        }
+      }
+    }
   }
 
   eks_managed_node_groups = merge({
