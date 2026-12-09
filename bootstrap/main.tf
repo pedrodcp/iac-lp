@@ -177,8 +177,8 @@ data "aws_iam_policy_document" "apply_eks" {
       "iam:TagRole",
       "iam:UntagRole",
       "iam:UpdateAssumeRolePolicy",
-      "iam:PutRolePolicy",
-      "iam:DeleteRolePolicy",
+      # no iam:PutRolePolicy: with CreateRole it would allow writing an
+      # admin inline policy on a new iac-lp-k8s-* role and assuming it
       "iam:PassRole",
     ]
     resources = ["arn:aws:iam::*:role/iac-lp-k8s-*"]
