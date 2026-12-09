@@ -28,6 +28,8 @@ jobs:
         with:
           role-to-assume: ${{ inputs.role-arn }}
           aws-region: eu-north-1
+          # Must not exceed max_session_duration on the apply role in bootstrap/.
+          role-duration-seconds: 7200
 
       - run: terraform -chdir=envs/${{ inputs.environment }} init -input=false
       - run: terraform -chdir=envs/${{ inputs.environment }} plan -input=false -out=tfplan
