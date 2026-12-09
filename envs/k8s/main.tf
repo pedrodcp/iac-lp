@@ -97,11 +97,12 @@ module "eks" {
     }
   }
 
-  eks_managed_node_groups = {
+  eks_managed_node_groups = merge({
     default = {
-      ami_type       = "AL2023_x86_64_STANDARD"
-      instance_types = ["c7i-flex.large"]
-      capacity_type  = "ON_DEMAND"
+      ami_type          = "AL2023_x86_64_STANDARD"
+      instance_types    = ["c7i-flex.large"]
+      capacity_type     = "ON_DEMAND"
+      enable_monitoring = false
 
       min_size     = 1
       max_size     = 2
@@ -110,5 +111,5 @@ module "eks" {
       iam_role_name            = "${local.name}-node"
       iam_role_use_name_prefix = false
     }
-  }
+  }, local.gpu_node_groups)
 }

@@ -1,0 +1,43 @@
+locals {
+  gpu_node_groups = {
+    gpu = {
+      ami_type       = "AL2023_x86_64_NVIDIA"
+      instance_types = var.gpu_instance_types
+      capacity_type  = var.gpu_capacity_type
+
+      # desired_size is only read when the group is created.
+      min_size     = 0
+      max_size     = 1
+      desired_size = 1
+
+      iam_role_name            = "${local.name}-gpu-node"
+      iam_role_use_name_prefix = false
+
+      enable_monitoring = false
+
+      labels = {
+        "iac-lp/pool" = "gpu"
+      }
+
+      taints = {
+        gpu = {
+          key    = "nvidia.com/gpu"
+          value  = "true"
+          effect = "NO_SCHEDULE"
+        }
+      }
+
+      block_device_mappings = {
+        xvda = {
+          device_name = "/dev/xvda"
+          ebs = {
+            volume_size           = 100
+            volume_type           = "gp3"
+            encrypted             = true
+            delete_on_termination = true
+          }
+        }
+      }
+    }
+  }
+}
