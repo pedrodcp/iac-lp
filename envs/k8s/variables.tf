@@ -5,13 +5,7 @@ variable "region" {
 }
 
 variable "admin_principal_arn" {
-  description = "Your own IAM user or role ARN, for local kubectl access"
-  type        = string
-  default     = "arn:aws:iam::056164770059:user/terraform"
-}
-
-variable "console_principal_arn" {
-  description = "Role used in the AWS console, for viewing Kubernetes resources"
+  description = "Role I sign in with, in the console and with aws login. Gets cluster admin for kubectl and the console view."
   type        = string
   default     = "arn:aws:iam::056164770059:role/managed/AccountFullAccessRole"
 }

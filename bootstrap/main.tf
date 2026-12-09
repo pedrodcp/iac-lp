@@ -65,9 +65,43 @@ resource "aws_iam_role" "plan" {
   assume_role_policy = data.aws_iam_policy_document.plan_trust.json
 }
 
-resource "aws_iam_role_policy_attachment" "plan_readonly" {
-  role       = aws_iam_role.plan.name
-  policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
+# Only the reads `terraform plan` makes for dev, staging and k8s, taken from
+# CloudTrail. ReadOnlyAccess also allowed reading every S3 object and Lambda
+# environment variables in the account, and any PR run gets this role,
+# Dependabot's included. If a new resource type makes a PR plan fail with
+# AccessDenied, add its Describe/List/Get actions here.
+data "aws_iam_policy_document" "plan_read" {
+  #checkov:skip=CKV_AWS_356:Describe, List and Get calls on resources whose ARNs are not known before plan
+  statement {
+    sid = "ResourceMetadata"
+    actions = [
+      "ec2:Describe*",
+      "ec2:GetInstanceUefiData",
+      "eks:Describe*",
+      "eks:List*",
+      "iam:Get*",
+      "iam:List*",
+    ]
+    resources = ["*"]
+  }
+
+  statement {
+    sid       = "StateList"
+    actions   = ["s3:ListBucket"]
+    resources = ["arn:aws:s3:::${var.state_bucket}"]
+  }
+
+  statement {
+    sid       = "StateRead"
+    actions   = ["s3:GetObject"]
+    resources = ["arn:aws:s3:::${var.state_bucket}/iac-lp/*"]
+  }
+}
+
+resource "aws_iam_role_policy" "plan_read" {
+  name   = "read"
+  role   = aws_iam_role.plan.id
+  policy = data.aws_iam_policy_document.plan_read.json
 }
 
 # permission to write and delete the lock file
@@ -84,7 +118,7 @@ resource "aws_iam_role_policy" "plan_lock" {
   policy = data.aws_iam_policy_document.plan_lock.json
 }
 
-# --- APPLY role: only for dev or staging ---
+# --- APPLY role: only for the dev, staging and k8s environments ---
 
 data "aws_iam_policy_document" "apply_trust" {
   statement {
@@ -108,7 +142,6 @@ data "aws_iam_policy_document" "apply_trust" {
         "${local.github_sub}:environment:dev",
         "${local.github_sub}:environment:staging",
         "${local.github_sub}:environment:k8s",
-        "${local.github_sub}:environment:k8s-teardown",
       ]
     }
   }
