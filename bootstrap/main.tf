@@ -117,6 +117,10 @@ data "aws_iam_policy_document" "apply_trust" {
 resource "aws_iam_role" "apply" {
   name               = "iac-lp-gha-apply"
   assume_role_policy = data.aws_iam_policy_document.apply_trust.json
+
+  # 2 hours, so a full k8s apply with the GPU node group fits in one session.
+  # _apply.yml asks for the same length with role-duration-seconds.
+  max_session_duration = 7200
 }
 
 resource "aws_iam_role_policy_attachment" "apply_ec2" {
