@@ -41,3 +41,30 @@ locals {
     }
   }
 }
+resource "helm_release" "gpu_operator" {
+  name             = "gpu-operator"
+  repository       = "https://helm.ngc.nvidia.com/nvidia"
+  chart            = "gpu-operator"
+  version          = "v26.7.3"
+  namespace        = "gpu-operator"
+  create_namespace = true
+  timeout          = 600
+
+  values = [yamlencode({
+    driver  = { enabled = false }
+    toolkit = { enabled = false }
+
+    migManager              = { enabled = false }
+    vgpuDeviceManager       = { enabled = false }
+    vfioManager             = { enabled = false }
+    sandboxDevicePlugin     = { enabled = false }
+    kataSandboxDevicePlugin = { enabled = false }
+    ccManager               = { enabled = false }
+
+    dcgmExporter = {
+      serviceMonitor = { enabled = false }
+    }
+  })]
+
+  depends_on = [module.eks]
+}
