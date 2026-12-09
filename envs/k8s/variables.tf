@@ -10,6 +10,12 @@ variable "admin_principal_arn" {
   default     = "arn:aws:iam::056164770059:user/terraform"
 }
 
+variable "console_principal_arn" {
+  description = "Role used in the AWS console, for viewing Kubernetes resources"
+  type        = string
+  default     = "arn:aws:iam::056164770059:role/managed/AccountFullAccessRole"
+}
+
 variable "gpu_instance_types" {
   description = "Spot instance types for the GPU node group."
   type        = list(string)
