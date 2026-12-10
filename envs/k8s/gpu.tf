@@ -68,3 +68,15 @@ resource "helm_release" "gpu_operator" {
 
   depends_on = [module.eks]
 }
+
+resource "helm_release" "vllm" {
+  name             = "vllm"
+  chart            = "${path.module}/charts/vllm"
+  namespace        = "inference"
+  create_namespace = true
+
+  # timeout for image pull and model download
+  timeout = 1800
+
+  depends_on = [helm_release.gpu_operator]
+}
