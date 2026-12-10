@@ -1,0 +1,26 @@
+image:
+  repository: vllm/vllm-openai
+  tag: v0.34.0
+  pullPolicy: IfNotPresent
+
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  servedName: qwen2.5-1.5b
+
+dtype: half
+maxModelLen: 4096
+gpuMemoryUtilization: 0.85
+
+resources:
+  requests:
+    cpu: "2"
+    memory: 8Gi
+    nvidia.com/gpu: 1
+  limits:
+    memory: 12Gi
+    nvidia.com/gpu: 1
+
+serviceMonitor:
+  enabled: true
+  interval: 15s
