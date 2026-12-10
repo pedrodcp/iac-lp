@@ -119,11 +119,9 @@ resource "helm_release" "gpu_operator" {
     ccManager               = { enabled = false }
 
     dcgmExporter = {
-      dcgmExporter = {
-        serviceMonitor = {
-          enabled  = true
-          interval = "15s"
-        }
+      serviceMonitor = {
+        enabled  = true
+        interval = "15s"
       }
     }
   })]
