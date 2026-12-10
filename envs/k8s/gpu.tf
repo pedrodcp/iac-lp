@@ -1,3 +1,60 @@
+resource "helm_release" "kube_prometheus_stack" {
+  name             = "kube-prometheus-stack"
+  repository       = "https://prometheus-community.github.io/helm-charts"
+  chart            = "kube-prometheus-stack"
+  version          = "94.5.0"
+  namespace        = "monitoring"
+  create_namespace = true
+  timeout          = 600
+
+  values = [yamlencode({
+    alertmanager = { enabled = false }
+
+    kubeEtcd              = { enabled = false }
+    kubeScheduler         = { enabled = false }
+    kubeControllerManager = { enabled = false }
+    kubeProxy             = { enabled = false }
+
+    prometheus = {
+      prometheusSpec = {
+        serviceMonitorSelectorNilUsesHelmValues = false
+        podMonitorSelectorNilUsesHelmValues     = false
+        retention                               = "24h"
+        resources = {
+          requests = { cpu = "100m", memory = "400Mi" }
+        }
+        # no storageSpec so no EBS volume is created
+      }
+    }
+
+    grafana = {
+      persistence = { enabled = false }
+      dashboardProviders = {
+        "dashboardproviders.yaml" = {
+          apiVersion = 1
+          providers = [{
+            name            = "gpu"
+            orgId           = 1
+            folder          = "GPU"
+            type            = "file"
+            disableDeletion = false
+            options         = { path = "/var/lib/grafana/dashboards/gpu" }
+          }]
+        }
+      }
+      dashboards = {
+        gpu = {
+          # dashboard from the same dcgm-exporter version the GPU Operator ships
+          dcgm = {
+            url = "https://raw.githubusercontent.com/NVIDIA/dcgm-exporter/4.9.0/grafana/dcgm-exporter-dashboard.json"
+          }
+        }
+      }
+    }
+  })]
+
+  depends_on = [module.eks]
+}
 locals {
   gpu_node_groups = {
     gpu = {
@@ -62,11 +119,14 @@ resource "helm_release" "gpu_operator" {
     ccManager               = { enabled = false }
 
     dcgmExporter = {
-      serviceMonitor = { enabled = false }
+      serviceMonitor = {
+        enabled  = true
+        interval = "15s"
+      }
     }
   })]
 
-  depends_on = [module.eks]
+  depends_on = [helm_release.kube_prometheus_stack]
 }
 
 resource "helm_release" "vllm" {

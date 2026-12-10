@@ -20,6 +20,9 @@ spec:
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
       terminationGracePeriodSeconds: 30
+      # the Service is named vllm, so service links would inject VLLM_PORT=tcp://...
+      # and vLLM reads VLLM_PORT as its own setting and crashes
+      enableServiceLinks: false
       nodeSelector:
         iac-lp/pool: gpu
       tolerations:
