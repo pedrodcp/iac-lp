@@ -2,7 +2,9 @@
 
 evaluate  send the eval set to the staging adapter and to production (or the
           base model, before the first promotion); pass only if staging is
-          no worse. Tags the version gate=passed or gate=failed.
+          no worse. Before the first promotion latency has a fixed ceiling,
+          since an adapter is always slower than the bare base model.
+          Tags the version gate=passed or gate=failed.
           
 promote   move the "production" alias to the staging version, only if it
           passed the gate. vLLM's sidecar then serves it as "intent".
@@ -34,6 +36,10 @@ import common
 MIN_ACCURACY = 0.80
 MAX_DROP = 0.02
 MAX_P95_RATIO = 1.5
+# against the base model a ratio is unfair: on the T4 any LoRA adapter makes
+# each request ~2.4x slower, however well it is trained. Until the first
+# promotion, staging has to stay under this p95 instead
+MAX_P95_FIRST_S = 0.5
 # drift: PSI above 0.2 is the usual "significant shift" rule of thumb
 PSI_LIMIT = 0.2
 UNSEEN_WORDS_RATIO = 2.0
@@ -131,10 +137,16 @@ def evaluate():
     s_preds, c_preds = predict(common.SERVED_STAGING, texts), predict(against, texts)
     s, c = score(rows, s_preds), score(rows, c_preds)
 
+    if production:
+        latency_check = (f"p95 latency at most {MAX_P95_RATIO}x {against_desc}",
+                         s["p95_s"] <= c["p95_s"] * MAX_P95_RATIO)
+    else:
+        latency_check = (f"p95 latency at most {MAX_P95_FIRST_S} s (first promotion)",
+                         s["p95_s"] <= MAX_P95_FIRST_S)
     checks = {
         f"accuracy at least {MIN_ACCURACY:.2f}": s["accuracy"] >= MIN_ACCURACY,
         f"accuracy no more than {MAX_DROP:.2f} below {against_desc}": s["accuracy"] >= c["accuracy"] - MAX_DROP,
-        f"p95 latency at most {MAX_P95_RATIO}x {against_desc}": s["p95_s"] <= c["p95_s"] * MAX_P95_RATIO,
+        latency_check[0]: latency_check[1],
     }
     passed = all(checks.values())
 
