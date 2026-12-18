@@ -1,6 +1,6 @@
 # mlops
 
-The model lifecycle for the GPU demo: train a LoRA adapter, register it in MLflow, gate it, promote it from `staging` to `production`, and check for drift. vLLM serves it. The guide's phase g explains each step.
+The model lifecycle for the GPU demo: train a LoRA adapter, register it in MLflow, gate it, promote it from `staging` to `production`, and check for drift. vLLM serves it. The [MLOps section of the main README](../README.md#mlops-loop) explains each step, with results.
 
 | File | What it is |
 |------|------------|
