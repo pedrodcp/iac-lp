@@ -44,6 +44,10 @@ spec:
               value: /tmp
             - name: MLFLOW_SERVER_ALLOWED_HOSTS
               value: {{ .Values.allowedHosts | quote }}
+            # the job runner starts ~8 huey consumers (~150MB each) and gets
+            # OOMKilled; nothing here uses server-side jobs
+            - name: MLFLOW_SERVER_ENABLE_JOB_EXECUTION
+              value: "false"
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
