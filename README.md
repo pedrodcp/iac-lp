@@ -218,12 +218,6 @@ The sidecar log is the part I like most: versions 1, 2 and 3 went through stagin
 - **Drift from replayed files** The check replays a file instead of sampling live traffic, because there is no live traffic. The checks themselves work without labels, so the same code could run on a sample of real requests.
 - **No auth on MLflow** It's only reachable inside the cluster or through `kubectl port-forward`, same as Grafana and Prometheus.
 
-To look at it yourself, add the MLflow port-forward to the ones above:
-
-```bash
-kubectl -n mlops port-forward svc/mlflow 5000:5000
-```
-
 ## Layout
 
 ```
