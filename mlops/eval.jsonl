@@ -1,0 +1,200 @@
+{"text": "What exchange rates do you offer?", "label": "exchange_rate"}
+{"text": "I sent my friend some money a few hours ago but she has not received it yet. She really needs it. How long does this take?", "label": "transfer_not_received_by_recipient"}
+{"text": "How do I reset my PIN, I can't seem to use my card?", "label": "pin_blocked"}
+{"text": "I have never been charged a fee for cash withdrawal before. When did that change?", "label": "cash_withdrawal_charge"}
+{"text": "What kind of cash machines would allow me to change my PIN?", "label": "change_pin"}
+{"text": "still waiting on that card", "label": "card_arrival"}
+{"text": "Will I get a curreng foreign exchange rate?", "label": "exchange_rate"}
+{"text": "I think something went wrong with my card delivery as I haven't received it yet.", "label": "card_arrival"}
+{"text": "My card hasn't arrived yet.", "label": "card_arrival"}
+{"text": "So, I tried topping up my card for the today. Unfortunately, it failed. A couple of days back I used it and it works fine. Can you double check and tell me what's going on?", "label": "top_up_failed"}
+{"text": "Is a copy of the police report necessary for completing the report process?", "label": "lost_or_stolen_card"}
+{"text": "My credit card was declined.", "label": "declined_card_payment"}
+{"text": "Was charged an ATM fee despite it being a small withdrawal on the 1st day of the month. I thought I was allowed 200 per month?", "label": "cash_withdrawal_charge"}
+{"text": "Is there a limit on how much I can withdraw from my account without being charged?", "label": "cash_withdrawal_charge"}
+{"text": "Do you know why my card payment did not work?", "label": "declined_card_payment"}
+{"text": "I accidentally blocked my PIN. How do I reset it?", "label": "pin_blocked"}
+{"text": "My card's frozen, what can I do?", "label": "pin_blocked"}
+{"text": "I sent some money and the receiver can't access it.", "label": "transfer_not_received_by_recipient"}
+{"text": "I completed a money transaction but the recipient hasn't received it", "label": "transfer_not_received_by_recipient"}
+{"text": "I need to change my PIN.", "label": "change_pin"}
+{"text": "Please explain why my card was declined?", "label": "declined_card_payment"}
+{"text": "I need a refund?", "label": "request_refund"}
+{"text": "Why was a transaction on my card declined?", "label": "declined_card_payment"}
+{"text": "I've notice I was charged for withdrawing cash, can you explain why?", "label": "cash_withdrawal_charge"}
+{"text": "My card declined", "label": "declined_card_payment"}
+{"text": "I topped up but the app did not accept it.", "label": "top_up_failed"}
+{"text": "i want to track the card you sent", "label": "card_arrival"}
+{"text": "Why is there a charge on my account for taking out cash?", "label": "cash_withdrawal_charge"}
+{"text": "If I am overseas, how do I change my pin?", "label": "change_pin"}
+{"text": "What is the current exchange rate for me?", "label": "exchange_rate"}
+{"text": "What do I need to do to get a refund?", "label": "request_refund"}
+{"text": "How do your exchange rates work?", "label": "exchange_rate"}
+{"text": "I tried using my card and it kept getting declined, Why?", "label": "declined_card_payment"}
+{"text": "Why are fees charged on cash withdrawals? I went to withdraw some money earlier today after shopping. There's a fee that wasn't there before.", "label": "cash_withdrawal_charge"}
+{"text": "What kind of foreign exchange rate will I get when I exchange my money?", "label": "exchange_rate"}
+{"text": "How much will I get with the exchange rate?", "label": "exchange_rate"}
+{"text": "What are the most current exchange rates?", "label": "exchange_rate"}
+{"text": "How do I update the PIN on my account?", "label": "change_pin"}
+{"text": "I lost my card", "label": "lost_or_stolen_card"}
+{"text": "My entire gym bag, including my wallet, was stolen out of my locker today. Everything in my wallet is gone - how do I block the card to make it can't be used?", "label": "lost_or_stolen_card"}
+{"text": "Why is there a fee for withdrawing?", "label": "cash_withdrawal_charge"}
+{"text": "How long until my friend receives my transaction?", "label": "transfer_not_received_by_recipient"}
+{"text": "Hey, I need some help figuring out way my transfer is not complete yet. My Landlord hasn't got the money yet.She should have received it by now.", "label": "transfer_not_received_by_recipient"}
+{"text": "How do I deal with a stolen card?", "label": "lost_or_stolen_card"}
+{"text": "I need help with a lost card", "label": "lost_or_stolen_card"}
+{"text": "I need a new Pin how do I go about that?", "label": "change_pin"}
+{"text": "why isnt top up working", "label": "top_up_failed"}
+{"text": "The day before yesterday, I performed a transfer which was within this country. It still hasn't gone through. Can you check on that? The account number is definitely correct, as I've checked and double checked.", "label": "transfer_not_received_by_recipient"}
+{"text": "Why can't I top up?", "label": "top_up_failed"}
+{"text": "I can't find my card and think it may have been stolen.", "label": "lost_or_stolen_card"}
+{"text": "I made a transaction and it is taking a very long time to go through.", "label": "transfer_not_received_by_recipient"}
+{"text": "I transferred some money but the receiver can't pick it up for some reason.", "label": "transfer_not_received_by_recipient"}
+{"text": "I'm trying to figure out the current exchange rate.", "label": "exchange_rate"}
+{"text": "How do I know when my card will arrive?", "label": "card_arrival"}
+{"text": "Which cash machines will allow me to change my PIN?", "label": "change_pin"}
+{"text": "I was out today looking forward to pay with my new card, turns out the payment just kept getting declined. This is really sad, what's going on?", "label": "declined_card_payment"}
+{"text": "What steps do I need to take to change my card PIN?", "label": "change_pin"}
+{"text": "I made a money transaction but the recipient can't see it", "label": "transfer_not_received_by_recipient"}
+{"text": "Can you assist me with unblocking my PIN? I put it in wrong too many times.", "label": "pin_blocked"}
+{"text": "Can you look at my account ans see why my card was declined", "label": "declined_card_payment"}
+{"text": "My card is lost! What can I do?", "label": "lost_or_stolen_card"}
+{"text": "Why was my top-up unsuccessful?", "label": "top_up_failed"}
+{"text": "Can you tell me where you get your exchange rates?", "label": "exchange_rate"}
+{"text": "What currencies is an exchange rate calculated in?", "label": "exchange_rate"}
+{"text": "Can you cancel my purchase?", "label": "request_refund"}
+{"text": "How often do your exchange rates change", "label": "exchange_rate"}
+{"text": "Why hasn't my card been delivered?", "label": "card_arrival"}
+{"text": "I am travelling for two more weeks but really need to change my PIN asap. What do I do?", "label": "change_pin"}
+{"text": "I'm in Spain and my stuff has been stolen. My card was with it and I need a new one shipped and the old one frozen.", "label": "lost_or_stolen_card"}
+{"text": "From where are you getting your exchange rates?", "label": "exchange_rate"}
+{"text": "Status of the card I ordered.", "label": "card_arrival"}
+{"text": "I don't think my top up is working correctly", "label": "top_up_failed"}
+{"text": "What do I need to do to change my PIN?", "label": "change_pin"}
+{"text": "I'm really stuck. I don't know why but my card payment has not gone through.", "label": "declined_card_payment"}
+{"text": "Someone stole my wallet earlier today, not sure exactly when, probably on Piccadilly circus. Can you check if there were any attempts to use the card and obviously block it?", "label": "lost_or_stolen_card"}
+{"text": "I need to find out why my transfer didn't get there.", "label": "transfer_not_received_by_recipient"}
+{"text": "I tried to top up. Why was it denied?", "label": "top_up_failed"}
+{"text": "I have no idea why my card payment did not work.", "label": "declined_card_payment"}
+{"text": "May I receive a different card pin", "label": "change_pin"}
+{"text": "Why did I get charged a fee when I tried to obtain cash?", "label": "cash_withdrawal_charge"}
+{"text": "My PIN is not working and I need assistance.", "label": "pin_blocked"}
+{"text": "Why did you charge me for a cash withdrawal?", "label": "cash_withdrawal_charge"}
+{"text": "How long does it take for transfers to finish? I sent funds to my pal, and she says that she has not gotten anything.", "label": "transfer_not_received_by_recipient"}
+{"text": "I wasn't charged the correct amount for an item I purchased, how can I fix this?", "label": "request_refund"}
+{"text": "Where can I get my PIN unblocked?", "label": "pin_blocked"}
+{"text": "How come I was charged extra when I withdrew cash?", "label": "cash_withdrawal_charge"}
+{"text": "I ordered something ages ago online but it's simply not arriving. I've got enough! Give me back my money, I'm not paying these people.", "label": "request_refund"}
+{"text": "Im waiting for my transaction to go through.", "label": "transfer_not_received_by_recipient"}
+{"text": "How can the recipient see my money transaction?", "label": "transfer_not_received_by_recipient"}
+{"text": "Is there a fee for withdrawing cash?", "label": "cash_withdrawal_charge"}
+{"text": "What exchange rate do you use?", "label": "exchange_rate"}
+{"text": "I'v exhausted all the of times I can try my PIN", "label": "pin_blocked"}
+{"text": "How do I report a stolen card?", "label": "lost_or_stolen_card"}
+{"text": "How do I claim a refund?", "label": "request_refund"}
+{"text": "Why did my cash get charged a fee that should not be there.", "label": "cash_withdrawal_charge"}
+{"text": "I did not get my card yet, is it lost?", "label": "card_arrival"}
+{"text": "How can I unlock the pin?", "label": "pin_blocked"}
+{"text": "Hello- It is urgent I get a refund on this product. The merchant has not been helpful, what can I do now to get this resolved ASAP?", "label": "request_refund"}
+{"text": "How do I find the exchange rate?", "label": "exchange_rate"}
+{"text": "I want a refund because my package has been taking too long to arrive. How do I go about doing that?", "label": "request_refund"}
+{"text": "Heyy I tried to top up with my card today but it failed! I just got the couple days before but it has worked last time. What's going on, can you double check please?", "label": "top_up_failed"}
+{"text": "What's the deal? My card was just denied for top up. Why is it not going through?", "label": "top_up_failed"}
+{"text": "My top up didn't work.", "label": "top_up_failed"}
+{"text": "still waiting on my new card", "label": "card_arrival"}
+{"text": "How do I report my card lost or stolen?", "label": "lost_or_stolen_card"}
+{"text": "What foreign exchange rate will you use?", "label": "exchange_rate"}
+{"text": "Why did I have to pay a fee when I got cash?", "label": "cash_withdrawal_charge"}
+{"text": "I don't want the item, I bought it on accident, can I get a refund?", "label": "request_refund"}
+{"text": "Why did the app deny my top up?", "label": "top_up_failed"}
+{"text": "I want to reverse a purchase. Can I cancel it?", "label": "request_refund"}
+{"text": "Where can I find instructions to change my PIN?", "label": "change_pin"}
+{"text": "I'm not sure why my top up request was denied", "label": "top_up_failed"}
+{"text": "Why was my card payment declined?", "label": "declined_card_payment"}
+{"text": "How do I apply for a refund?", "label": "request_refund"}
+{"text": "How can I check to see if my top-up worked?", "label": "top_up_failed"}
+{"text": "Can you tell me if my pop-up went through?", "label": "top_up_failed"}
+{"text": "I would appreciate it if I could get an item refunded", "label": "request_refund"}
+{"text": "I used the wrong ping too many times and now the account is blocked. How do I unblock?", "label": "pin_blocked"}
+{"text": "I believe my card has been stolen, what can I do about this situation? It's urgent.", "label": "lost_or_stolen_card"}
+{"text": "I desperately need to change my PIN, but I'm overseas on vacation right now. How can I do this?", "label": "change_pin"}
+{"text": "What are your international exchange rates?", "label": "exchange_rate"}
+{"text": "How to change the PIN on my card?", "label": "change_pin"}
+{"text": "My card is gone I think it was stolen", "label": "lost_or_stolen_card"}
+{"text": "please tell me why my top-up failed.", "label": "top_up_failed"}
+{"text": "I am not Happy with this product can i get a refund?", "label": "request_refund"}
+{"text": "What should I do if I lost my card?", "label": "lost_or_stolen_card"}
+{"text": "My card has not arrived yet.", "label": "card_arrival"}
+{"text": "I am still waiting for my card after 1 week. Is this ok?", "label": "card_arrival"}
+{"text": "I thought cash withdrawals didn't have a fee", "label": "cash_withdrawal_charge"}
+{"text": "I want to choose a different PIN.", "label": "change_pin"}
+{"text": "Why would my topup not go through?", "label": "top_up_failed"}
+{"text": "How do I know if my top up was unsuccessful?", "label": "top_up_failed"}
+{"text": "Where is the tracking number for the card you sent me?", "label": "card_arrival"}
+{"text": "I would like to change my pin.", "label": "change_pin"}
+{"text": "What should I do if I've tried to enter my PIN too often?", "label": "pin_blocked"}
+{"text": "I want this amount reversed out of my account.", "label": "request_refund"}
+{"text": "When I got cash, I'm pretty sure there was a glitch that overcharged me.", "label": "cash_withdrawal_charge"}
+{"text": "What do I do if the bank machine won't accept my PIN attempts anymore?", "label": "pin_blocked"}
+{"text": "Can I have a refund?", "label": "request_refund"}
+{"text": "Somebody has stolen my card, I need help please.", "label": "lost_or_stolen_card"}
+{"text": "Why did I get a fee?", "label": "cash_withdrawal_charge"}
+{"text": "card is lost, please help", "label": "lost_or_stolen_card"}
+{"text": "Can you unlock my pin? I think I entered the wrong pin too many times.", "label": "pin_blocked"}
+{"text": "Can you tell me the foreign exchange rate?", "label": "exchange_rate"}
+{"text": "I have exceeded the number of times I can try my PIN", "label": "pin_blocked"}
+{"text": "Card payment declined?", "label": "declined_card_payment"}
+{"text": "I transferred some money but the recipient is having trouble withdrawing.", "label": "transfer_not_received_by_recipient"}
+{"text": "My account got charged for taking out cash, why did this happen?", "label": "cash_withdrawal_charge"}
+{"text": "My latest payment was declined, I was told everything was back to working order. What happened?", "label": "declined_card_payment"}
+{"text": "My card payment didn't work, can you help?", "label": "declined_card_payment"}
+{"text": "I bought this item and was charged the wrong amount can I get a refund?", "label": "request_refund"}
+{"text": "Why is there an extra charge for money that was withdrawn?", "label": "cash_withdrawal_charge"}
+{"text": "Why did it decline my payment?", "label": "declined_card_payment"}
+{"text": "How can I unlock my pin from too many tries?", "label": "pin_blocked"}
+{"text": "Where do you guys acquire your exchange rate?", "label": "exchange_rate"}
+{"text": "The new card that was just sent to me was declined multiple times yesterday when I tried to use it at a restaurant to pay for my dinner. I am really disappointed and embarrassed that my card was denied when I tried to use it to pay for my friend's birthday dinner.", "label": "declined_card_payment"}
+{"text": "How long does a card delivery take?", "label": "card_arrival"}
+{"text": "Does the card you sent have a way to track to it?", "label": "card_arrival"}
+{"text": "They declined my card payment.", "label": "declined_card_payment"}
+{"text": "I am still awaiting the completion of the transaction.", "label": "transfer_not_received_by_recipient"}
+{"text": "Do you know if there is a tracking number for the new card you sent me?", "label": "card_arrival"}
+{"text": "Is the bank the only place I can change my PIN>", "label": "change_pin"}
+{"text": "I need a refund on an item I have not received. Am I able to simply cancel the payment? I don't know how to do this.", "label": "request_refund"}
+{"text": "Why hasn't my recipient received their money?", "label": "transfer_not_received_by_recipient"}
+{"text": "How can I unblock a blocked pin number for my account?", "label": "pin_blocked"}
+{"text": "My account is blocked, how do I log in now", "label": "pin_blocked"}
+{"text": "Can I unblock my pin?", "label": "pin_blocked"}
+{"text": "can you check why I wasn't able to top up?", "label": "top_up_failed"}
+{"text": "I was charged for a cash withdrawal.", "label": "cash_withdrawal_charge"}
+{"text": "The person I sent money to hasn't gotten it yet!", "label": "transfer_not_received_by_recipient"}
+{"text": "I was trying to purchase something at the store today and my card has been declined. Why has this happened?", "label": "declined_card_payment"}
+{"text": "I'd like to make a new PIN selection.", "label": "change_pin"}
+{"text": "I attempted to use my card while I was intoxicated, and I failed to input my PIN, and the machine kept my card. How soon can I have it back?", "label": "pin_blocked"}
+{"text": "I just finished sending money, but it's not logging on the recipient side.", "label": "transfer_not_received_by_recipient"}
+{"text": "My funding to my card didn't go through.", "label": "top_up_failed"}
+{"text": "I'm still waiting for delivery of my new card, why is it taking so long?", "label": "card_arrival"}
+{"text": "My card was taken from me", "label": "lost_or_stolen_card"}
+{"text": "Oh no! I lost my card! Help!", "label": "lost_or_stolen_card"}
+{"text": "What is the tracking number for my card that was mailed?", "label": "card_arrival"}
+{"text": "Can you freeze my card it was stolen", "label": "lost_or_stolen_card"}
+{"text": "I bought something but now I would like a refund. How do I do that?", "label": "request_refund"}
+{"text": "I would like to change my PIN but I am not currently in the country.", "label": "change_pin"}
+{"text": "My card was rejected at the store for some reason, can you look into this for me?", "label": "declined_card_payment"}
+{"text": "How do I cancel a previous purchase", "label": "request_refund"}
+{"text": "Is there a way to know when my card will arrive?", "label": "card_arrival"}
+{"text": "What is this charge on my account for a cash withdrawl?", "label": "cash_withdrawal_charge"}
+{"text": "Help! I forgot my PIN and have been locked out of using my card.", "label": "pin_blocked"}
+{"text": "I've just moved address from a place in Durham to a place in Walton-On-The-Naze. I have a new landlord at my new house and they haven't got my payment but I know I sent it on time, can you check they got it please?", "label": "transfer_not_received_by_recipient"}
+{"text": "transaction failed?", "label": "transfer_not_received_by_recipient"}
+{"text": "Why caused my top up to not work?", "label": "top_up_failed"}
+{"text": "Can you unblock my pin after too many wrong pin attempts?", "label": "pin_blocked"}
+{"text": "Where do you get your exchange rates from?", "label": "exchange_rate"}
+{"text": "Is there tracking info available?", "label": "card_arrival"}
+{"text": "Why doesn't the card payment work", "label": "declined_card_payment"}
+{"text": "The exchange rates are?", "label": "exchange_rate"}
+{"text": "Help! Someone stole my card!", "label": "lost_or_stolen_card"}
+{"text": "When will I get my card?", "label": "card_arrival"}
+{"text": "I need to change my PIN. Can I do that at a cash machine?", "label": "change_pin"}
+{"text": "Help me set up a new PIN?", "label": "change_pin"}
+{"text": "I want to return an item.", "label": "request_refund"}

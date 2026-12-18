@@ -1,0 +1,97 @@
+name: MLOps
+
+# One step of the model LC per run
+#   train:      finetune a LoRa adapter (runs on the gpu node), register it with alias "staging"
+#   evaluate:   decision gate that compares the staging against prod or the base model if no prod yet
+#   promote:    moves to production if gate is passed
+#   rollback:   moves prod back to the version it replaced
+#   drift:      replay a traffic file through production to check for drift
+
+on:
+    workflow_dispatch:
+        inputs:
+            action: 
+                type: choice
+                options: [train, evaluate, promote, rollback, drift]
+                default: train
+            traffic:
+                description: choose what traffic to display (for drift only)
+                type: choice
+                options: [normal, shifted]
+                default: normal
+            fault:
+                description: train on 50% wrong labels so the gate fails (train only)
+                type: choice
+                options: [none, noisy-labels]
+                default: none
+        
+permissions:
+    contents: read
+    id-token: write
+
+jobs:
+    run:
+        runs-on: ubuntu-latest
+        environment: k8s
+        concurrency: 
+            group: terraform-k8s
+            cancel-in-progress: false
+        env:
+            ACTION: ${{ inputs.action }}
+            TRAFFIC: ${{ inputs.traffic }}
+            FAULT: ${{ inputs.fault }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+              with:
+                role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+                aws-region: eu-north-1
+            
+            - run: aws eks update-kubeconfig --name iac-lp-k8s --region eu-north-1
+
+            - name: Load the code and data into a ConfigMap
+              run: |
+                kubectl -n mlops create configmap mlops-code --from-file mlops/ \
+                    --dry-run=client -o yaml | kubectl apply -f -
+            
+            - name: Start the job
+              run: |
+                case "$ACTION" in
+                    train)
+                        case "$FAULT" in none) noise=0 ;; noisy-labels) noise=0.5 ;; *) exit 1 ;; esac
+                        job=mlops-train
+                        sed -e "s|__ARGS__|train.py --label-noise $noise|" -e "s|__GIT_SHA__|$GITHUB_SHA|" \
+                            mlops/k8s/train-job.yaml > job.yaml ;;
+                    evaluate|promote|rollback)
+                        job=mlops-$ACTION
+                        sed -e "s|__NAME__|$job|" -e "s|__ARGS__|lifecycle.py $ACTION|" \
+                            mlops/k8s/task-job.yaml > job.yaml ;;
+                    drift)
+                        case "$TRAFFIC" in normal|shifted) ;; *) exit 1 ;; esac
+                        job=mlops-drift
+                        sed -e "s|__NAME__|$job|" -e "s|__ARGS__|lifecycle.py drift --traffic $TRAFFIC|" \
+                            mlops/k8s/task-job.yaml > job.yaml ;;
+                    *) echo "unknown action $ACTION"; exit 1 ;;
+                esac
+                kubectl -n mlops delete job "$job" --ignore-not-found --cascade=foreground --wait
+                kubectl apply -f job.yaml
+                echo "JOB=$job" >> "$GITHUB_ENV"
+
+            - name: Follow the job
+              timeout-minutes: 35
+              run: |
+                status() { kubectl -n mlops get job "$JOB" -o jsonpath='{.status.succeeded}/{.status.failed}/{.status.ready}'; }
+                # wait for pod to start
+                until s=$(status); [[ "$s" == 1/* || "$s" == */1/* || "$s" == */*/1 ]]; do sleep 5; done
+                kubectl -n mlops logs -f "job/$JOB" || true
+                until s=$(status); [[ "$s" == 1/* || "$s" == */1/* ]]; do sleep 5; done
+
+                kubectl -n mlops logs "job/$JOB" | sed -n '/^---summary---$/,$p' | tail -n +2 >> "$GITHUB_STEP_SUMMARY"
+                if [[ "$s" == 1/* ]]; then echo "$JOB succeeded"; exit 0; fi
+                echo "$JOB failed"
+                
+                # check why a pod never started
+                kubectl -n mlops get pods -l "job-name=$JOB" -o wide
+                kubectl -n mlops describe pods -l "job-name=$JOB" | tail -n 20
+                exit 1

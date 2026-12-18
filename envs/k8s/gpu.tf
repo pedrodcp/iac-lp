@@ -124,6 +124,26 @@ resource "helm_release" "gpu_operator" {
         interval = "15s"
       }
     }
+
+    # time slicing configMap. Training and vllm share the one gpu.
+    devicePlugin = {
+      config = {
+        create  = true
+        name    = "time-slicing-config"
+        default = "any"
+        data = {
+          any = yamlencode({
+            version = "v1"
+            flags   = { migStrategy = "none" }
+            sharing = {
+              timeSlicing = {
+                resources = [{ name = "nvidia.com/gpu", replicas = 2 }]
+              }
+            }
+          })
+        }
+      }
+    }
   })]
 
   depends_on = [helm_release.kube_prometheus_stack]
