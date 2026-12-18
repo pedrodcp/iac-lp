@@ -1,0 +1,100 @@
+{"text": "What's the minimum age for opening an account?", "label": "age_limit"}
+{"text": "I think I lost my card . I dont know how long it has been missing. Can you see if maybe someone else has been using it?", "label": "lost_or_stolen_card"}
+{"text": "I ordered a card a week ago, and it's still not here. What do I do?", "label": "card_arrival"}
+{"text": "Where can I go to modify my detail?", "label": "edit_personal_details"}
+{"text": "My address has changed.", "label": "edit_personal_details"}
+{"text": "I have a top up that didn't go through. Why?", "label": "top_up_failed"}
+{"text": "Using an ATM caused me to incur an additional fee. Why?", "label": "cash_withdrawal_charge"}
+{"text": "Is my country supported", "label": "country_support"}
+{"text": "I lost my phone!", "label": "lost_or_stolen_phone"}
+{"text": "What can I do to verify my identity?", "label": "verify_my_identity"}
+{"text": "Can my daughter open an account?", "label": "age_limit"}
+{"text": "Let me know the steps for the identity checks", "label": "verify_my_identity"}
+{"text": "I need to change my name what do I do?", "label": "edit_personal_details"}
+{"text": "What age do I have to be?", "label": "age_limit"}
+{"text": "Someone stole my phone.", "label": "lost_or_stolen_phone"}
+{"text": "What countries do you do business in?", "label": "country_support"}
+{"text": "Can you help me get rid of my account?", "label": "terminate_account"}
+{"text": "Top up on my Google Pay isn't working.", "label": "apple_pay_or_google_pay"}
+{"text": "My card payment did not work.", "label": "declined_card_payment"}
+{"text": "The hotel called and said I left my phone in the room.", "label": "lost_or_stolen_phone"}
+{"text": "I ordered my card 2 weeks ago and it still isn't here? What do I do?", "label": "card_arrival"}
+{"text": "do i have to setup apple pay to use it", "label": "apple_pay_or_google_pay"}
+{"text": "How can I verify my indentity?", "label": "verify_my_identity"}
+{"text": "How do you verify an identity?", "label": "verify_my_identity"}
+{"text": "My card is lost! What do I do now?", "label": "lost_or_stolen_card"}
+{"text": "Where is the transfer I started?", "label": "transfer_not_received_by_recipient"}
+{"text": "How do I locate my card?", "label": "card_arrival"}
+{"text": "My top-up for Google Pay isn't working", "label": "apple_pay_or_google_pay"}
+{"text": "How might I change my PIN?", "label": "change_pin"}
+{"text": "Is there an age minimum?", "label": "age_limit"}
+{"text": "My American express is experiencing a problem with apple play with top up, can you fix it?", "label": "apple_pay_or_google_pay"}
+{"text": "How can I top-ff my account using my Apple Watch?", "label": "apple_pay_or_google_pay"}
+{"text": "please delete my account, your services are not up to par.", "label": "terminate_account"}
+{"text": "I need to update my personal details", "label": "edit_personal_details"}
+{"text": "If I lost my phone, can someone use my account?", "label": "lost_or_stolen_phone"}
+{"text": "lost phone, can i still access account?", "label": "lost_or_stolen_phone"}
+{"text": "I need to verify my identity, but how do I do that?", "label": "verify_my_identity"}
+{"text": "Is it possible to edit my personal details on the app?", "label": "edit_personal_details"}
+{"text": "My phone was stolen, what do I do?", "label": "lost_or_stolen_phone"}
+{"text": "I am extremely unhappy with this app and want to get rid of my account?", "label": "terminate_account"}
+{"text": "Can I still use the app if I switched phones?", "label": "lost_or_stolen_phone"}
+{"text": "My things were stolen yesterday and I can't use any apps or anything, so I am going to need some help.", "label": "lost_or_stolen_phone"}
+{"text": "is apple pay eligible for top up", "label": "apple_pay_or_google_pay"}
+{"text": "Is there any documentation needed for the identity check?", "label": "verify_my_identity"}
+{"text": "Does Google Play have an app to Top up?", "label": "apple_pay_or_google_pay"}
+{"text": "I'm not sure where my phone is, I think someone stole it or it's lost.", "label": "lost_or_stolen_phone"}
+{"text": "I am chatting about an order from a long while back. I never got it to this day and am deeply upset by this! I want all of my money back! I just can not accept paying for something I never got.", "label": "request_refund"}
+{"text": "I want to change my personal details.", "label": "edit_personal_details"}
+{"text": "The app denied my topped up.", "label": "top_up_failed"}
+{"text": "Please help me get a new card, I reside in the United States.", "label": "country_support"}
+{"text": "I wish to close my account. I do not like the service you provide.", "label": "terminate_account"}
+{"text": "What do you need to verify my identity?", "label": "verify_my_identity"}
+{"text": "What is the minimum age to open an account?", "label": "age_limit"}
+{"text": "How young can I be to open my own account?", "label": "age_limit"}
+{"text": "What are the steps to verify my identity?", "label": "verify_my_identity"}
+{"text": "Why isn't my top up working using my saved American Express in ApplePay?", "label": "apple_pay_or_google_pay"}
+{"text": "how can i change my details", "label": "edit_personal_details"}
+{"text": "How do I delete my account?", "label": "terminate_account"}
+{"text": "When I put the wrong pin too much, I got blocked, so can you help me unblock my pin", "label": "pin_blocked"}
+{"text": "I would like to delete my account please.", "label": "terminate_account"}
+{"text": "What are the steps I need to take to verify my identity?", "label": "verify_my_identity"}
+{"text": "i live in the US can i still get a card?", "label": "country_support"}
+{"text": "I got mugged yesterday and lost access to the app. I need to regain it.", "label": "lost_or_stolen_phone"}
+{"text": "How can I change my Tholepin ?", "label": "change_pin"}
+{"text": "Hi there! I need to cancel an order I recently made and start processing a refund. Can you please help me with this and set up the refund as soon as possible? It's very urgent.", "label": "request_refund"}
+{"text": "I don't live in the UK. Can I still get a card?", "label": "country_support"}
+{"text": "How do I troubleshoot Google pay top up?", "label": "apple_pay_or_google_pay"}
+{"text": "Can you explain your exchange rate policy to me?", "label": "exchange_rate"}
+{"text": "i want to close an account but im not sure about setting up a new one in the future, what do you recommend", "label": "terminate_account"}
+{"text": "What is the exchange rate like?", "label": "exchange_rate"}
+{"text": "Hello, I am facing the issue with my new card as payments are declining again and again. Please help me in this issue.", "label": "declined_card_payment"}
+{"text": "How do I reset my PIN?", "label": "pin_blocked"}
+{"text": "I got my American Express in Apple Pay, why is top up not working?", "label": "apple_pay_or_google_pay"}
+{"text": "Can I verify my identity online?", "label": "verify_my_identity"}
+{"text": "I'm not in the UK, is it possible for me to still get a card?", "label": "country_support"}
+{"text": "How old do my children need to be to open an account?", "label": "age_limit"}
+{"text": "Why am I being charged when I withdraw cash?", "label": "cash_withdrawal_charge"}
+{"text": "I tried to send someone money but they haven't received it.", "label": "transfer_not_received_by_recipient"}
+{"text": "I no longer live at my address on file, how do I change it?", "label": "edit_personal_details"}
+{"text": "How can I modify my details?", "label": "edit_personal_details"}
+{"text": "Is it possible to open an account for my children?", "label": "age_limit"}
+{"text": "What is the youngest age in order to have an account?", "label": "age_limit"}
+{"text": "Please delete my account, this company is not working for me!", "label": "terminate_account"}
+{"text": "My top up was denied in the app.", "label": "top_up_failed"}
+{"text": "how to change name", "label": "edit_personal_details"}
+{"text": "Somehow I am missing my card. What should I do?", "label": "lost_or_stolen_card"}
+{"text": "If i'm not in the UK, can I still get a card?", "label": "country_support"}
+{"text": "Where do I change my PIN?", "label": "change_pin"}
+{"text": "Hi, I am calling about a recent transaction that has happened on my account. I recently went to the ATM, and tried to make a withdrawal on my account. I just happened to check my transaction slip and noticed a fee for my withdrawal. How can I resolve this, I didn't know fees were charged for this type of action.", "label": "cash_withdrawal_charge"}
+{"text": "How do I unblock my pin after entering it wrong too many times?", "label": "pin_blocked"}
+{"text": "Can the card be mailed and used in Europe?", "label": "country_support"}
+{"text": "How did you come up with your exchange rates?", "label": "exchange_rate"}
+{"text": "I don't find your services useful anymore, how do I delete my account?", "label": "terminate_account"}
+{"text": "Now that I live in the US how can I get a card?", "label": "country_support"}
+{"text": "When will my funds transfer?", "label": "transfer_not_received_by_recipient"}
+{"text": "What age can sign up for services?", "label": "age_limit"}
+{"text": "My card was not accepted.", "label": "declined_card_payment"}
+{"text": "Please terminate my account.", "label": "terminate_account"}
+{"text": "What countries do you support?", "label": "country_support"}
+{"text": "Get an item refund", "label": "request_refund"}

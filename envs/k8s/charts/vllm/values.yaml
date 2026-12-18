@@ -10,16 +10,36 @@ model:
 
 dtype: half
 maxModelLen: 4096
-gpuMemoryUtilization: 0.85
+gpuMemoryUtilization: 0.45 # reduced from 0.85 because of timeslice
+
+#LoRa
+lora:
+  enabled: true
+  maxRank: 16
+  maxLoras: 2
 
 resources:
   requests:
-    cpu: "2"
-    memory: 8Gi
+    cpu: 1500m
+    memory: 6Gi
     nvidia.com/gpu: 1
   limits:
-    memory: 12Gi
+    memory: 10Gi
     nvidia.com/gpu: 1
+
+adapterSync:
+  enabled: true
+  image: ghcr.io/mlflow/mlflow:v3.18.1
+  trackingUri: http://mlflow.mlops:5000
+  registeredModel: banking-intent
+  adapters: "intent=production,intent-staging=staging"
+  intervalSeconds: 15
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
 
 serviceMonitor:
   enabled: true

@@ -18,11 +18,16 @@ spec:
       labels:
         app.kubernetes.io/name: vllm
         app.kubernetes.io/instance: {{ .Release.Name }}
+      {{- if .Values.adapterSync.enabled }}
+      annotations:
+        # restart the pod when the sync script changes
+        checksum/adapter-sync: {{ .Files.Get "files/adapter_sync.py" | sha256sum }}
+      {{- end }}
     spec:
       terminationGracePeriodSeconds: 30
       # the Service is named vllm, so service links would inject VLLM_PORT=tcp://...
-      # and vLLM reads VLLM_PORT as its own setting and crashes
       enableServiceLinks: false
+      automountServiceAccountToken: false
       nodeSelector:
         iac-lp/pool: gpu
       tolerations:
@@ -40,8 +45,19 @@ spec:
             - --dtype={{ .Values.dtype }}
             - --max-model-len={{ .Values.maxModelLen }}
             - --gpu-memory-utilization={{ .Values.gpuMemoryUtilization }}
+            {{- if .Values.lora.enabled }}
+            - --enable-lora
+            - --max-lora-rank={{ .Values.lora.maxRank }}
+            - --max-loras={{ .Values.lora.maxLoras }}
+            {{- end }}
             - --host=0.0.0.0
             - --port=8000
+          {{- if .Values.lora.enabled }}
+          env:
+            # turns on /v1/load_lora_adapter and /v1/unload_lora_adapter.
+            - name: VLLM_ALLOW_RUNTIME_LORA_UPDATING
+              value: "True"
+          {{- end }}
           ports:
             - name: http
               containerPort: 8000
@@ -63,6 +79,47 @@ spec:
               mountPath: /root/.cache/huggingface
             - name: shm
               mountPath: /dev/shm
+            {{- if .Values.adapterSync.enabled }}
+            - name: adapters
+              mountPath: /adapters
+              readOnly: true
+            {{- end }}
+        {{- if .Values.adapterSync.enabled }}
+        - name: adapter-sync
+          image: {{ .Values.adapterSync.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command: ["python3", "-u", "/sync/adapter_sync.py"]
+          env:
+            - name: MLFLOW_TRACKING_URI
+              value: {{ .Values.adapterSync.trackingUri | quote }}
+            - name: REGISTERED_MODEL
+              value: {{ .Values.adapterSync.registeredModel | quote }}
+            - name: ADAPTERS
+              value: {{ .Values.adapterSync.adapters | quote }}
+            - name: SYNC_INTERVAL_SECONDS
+              value: {{ .Values.adapterSync.intervalSeconds | quote }}
+            - name: HOME
+              value: /tmp
+            # this container needs no GPU, even though the node has one
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: void
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            {{- toYaml .Values.adapterSync.resources | nindent 12 }}
+          volumeMounts:
+            - name: adapters
+              mountPath: /adapters
+            - name: sync
+              mountPath: /sync
+              readOnly: true
+        {{- end }}
       volumes:
         - name: hf-cache
           emptyDir: {}
@@ -70,3 +127,11 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 2Gi
+        {{- if .Values.adapterSync.enabled }}
+        - name: adapters
+          emptyDir:
+            sizeLimit: 2Gi
+        - name: sync
+          configMap:
+            name: {{ .Release.Name }}-adapter-sync
+        {{- end }}

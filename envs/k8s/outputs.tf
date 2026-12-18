@@ -13,5 +13,6 @@ output "demo_port_forwards" {
     vllm       = "kubectl -n inference port-forward svc/vllm 8000:8000"
     grafana    = "kubectl -n monitoring port-forward svc/kube-prometheus-stack-grafana 3000:80"
     prometheus = "kubectl -n monitoring port-forward svc/kube-prometheus-stack-prometheus 9090:9090"
+    mlflow     = "kubectl -n mlops port-forward svc/mlflow 5000:5000"
   }
 }

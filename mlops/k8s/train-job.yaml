@@ -1,0 +1,67 @@
+# Started by .github/workflows/mlops.yml. __ARGS__ and __GIT_SHA__ are filled in there.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mlops-train
+  namespace: mlops
+  labels:
+    app.kubernetes.io/name: mlops
+    app.kubernetes.io/component: train
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mlops
+        app.kubernetes.io/component: train
+    spec:
+      restartPolicy: Never
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      nodeSelector:
+        iac-lp/pool: gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: train
+          # only peft and the MLflow client are needed the rest is there already.
+          image: vllm/vllm-openai:v0.34.0
+          command: ["sh", "-c"]
+          args:
+            - >-
+              uv pip install --system --quiet peft==0.22.0 mlflow-skinny==3.18.1
+              && python3 -u /mlops/__ARGS__
+          env:
+            - name: MLFLOW_TRACKING_URI
+              value: http://mlflow.mlops:5000
+            - name: GIT_SHA
+              value: "__GIT_SHA__"
+            - name: HF_HOME
+              value: /cache/hf
+          resources:
+            requests:
+              cpu: "1"
+              memory: 6Gi
+              # one of the two time-sliced replicas of the T4; vLLM has the other
+              nvidia.com/gpu: 1
+            limits:
+              memory: 10Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: code
+              mountPath: /mlops
+              readOnly: true
+            - name: cache
+              mountPath: /cache
+      volumes:
+        - name: code
+          configMap:
+            name: mlops-code
+        # the base model download (3 GB) goes away with the Job
+        - name: cache
+          emptyDir:
+            sizeLimit: 10Gi

@@ -1,0 +1,12 @@
+{{- if .Values.adapterSync.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-adapter-sync
+  labels:
+    app.kubernetes.io/name: vllm
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  adapter_sync.py: |-
+{{ .Files.Get "files/adapter_sync.py" | indent 4 }}
+{{- end }}
