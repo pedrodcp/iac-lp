@@ -1,3 +1,4 @@
+{{- $bucket := required "artifacts.bucket is required" .Values.artifacts.bucket }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -18,7 +19,11 @@ spec:
       labels:
         app.kubernetes.io/name: mlflow
         app.kubernetes.io/instance: {{ .Release.Name }}
+      annotations:
+        # restart the pod when the backup script changes
+        checksum/db-backup: {{ .Files.Get "files/db_backup.py" | sha256sum }}
     spec:
+      serviceAccountName: {{ .Values.serviceAccount }}
       enableServiceLinks: false
       automountServiceAccountToken: false
       securityContext:
@@ -26,6 +31,33 @@ spec:
         runAsUser: 1000
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        # puts the last copy of the registry back before MLflow opens it
+        - name: db-restore
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python3", "-u", "/backup/db_backup.py", "restore"]
+          env:
+            - name: BUCKET
+              value: {{ $bucket | quote }}
+            - name: DB_KEY
+              value: {{ .Values.backup.key | quote }}
+            - name: AWS_DEFAULT_REGION
+              value: {{ .Values.aws.region | quote }}
+            - name: HOME
+              value: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            {{- toYaml .Values.backup.resources | nindent 12 }}
+          volumeMounts:
+            - name: data
+              mountPath: /mlflow
+            - name: backup
+              mountPath: /backup
+              readOnly: true
       containers:
         - name: mlflow
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -38,14 +70,14 @@ spec:
             - --workers=1
             - --backend-store-uri=sqlite:////mlflow/mlflow.db
             - --serve-artifacts
-            - --artifacts-destination=/mlflow/artifacts
+            - --artifacts-destination=s3://{{ $bucket }}/artifacts
           env:
             - name: HOME
               value: /tmp
+            - name: AWS_DEFAULT_REGION
+              value: {{ .Values.aws.region | quote }}
             - name: MLFLOW_SERVER_ALLOWED_HOSTS
               value: {{ .Values.allowedHosts | quote }}
-            # the job runner starts ~8 huey consumers (~150MB each) and gets
-            # OOMKilled; nothing here uses server-side jobs
             - name: MLFLOW_SERVER_ENABLE_JOB_EXECUTION
               value: "false"
           securityContext:
@@ -65,7 +97,38 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /mlflow
+        # copies the registry to S3 every 30 seconds when it changed
+        - name: db-backup
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python3", "-u", "/backup/db_backup.py", "backup"]
+          env:
+            - name: BUCKET
+              value: {{ $bucket | quote }}
+            - name: DB_KEY
+              value: {{ .Values.backup.key | quote }}
+            - name: BACKUP_INTERVAL_SECONDS
+              value: {{ .Values.backup.intervalSeconds | quote }}
+            - name: AWS_DEFAULT_REGION
+              value: {{ .Values.aws.region | quote }}
+            - name: HOME
+              value: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            {{- toYaml .Values.backup.resources | nindent 12 }}
+          volumeMounts:
+            - name: data
+              mountPath: /mlflow
+            - name: backup
+              mountPath: /backup
+              readOnly: true
       volumes:
         - name: data
           emptyDir:
             sizeLimit: 2Gi
+        - name: backup
+          configMap:
+            name: {{ .Release.Name }}-db-backup

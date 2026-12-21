@@ -2,5 +2,5 @@ apiVersion: v2
 name: mlflow
 description: Small MLflow tracking server and model registry
 type: application
-version: 0.1.0
+version: 0.2.0
 appVersion: "v3.18.1"
