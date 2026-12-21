@@ -59,6 +59,12 @@ module "eks" {
   cluster_enabled_log_types    = []
   create_cloudwatch_log_group  = false
 
+  cluster_addons = {
+    eks-pod-identity-agent = {
+      most_recent = true
+    }
+  }
+
   # to match IAM permissions (iac-lp-k8s-*) match
   iam_role_name            = "${local.name}-cluster"
   iam_role_use_name_prefix = false

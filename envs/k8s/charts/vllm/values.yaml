@@ -12,6 +12,11 @@ dtype: half
 maxModelLen: 4096
 gpuMemoryUtilization: 0.45 # reduced from 0.85 because of timeslice
 
+# cach the HF model on the GPU node disk to avoid having to
+# download again on restarts (~3GB model)
+hfCache:
+  hostPath: /var/lib/iac-lp/hf-cache
+
 #LoRa
 lora:
   enabled: true
